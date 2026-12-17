@@ -1,3 +1,4 @@
+/* Mijael Candelaresi · PT05 · Riftpedia */
 /* Colors principals: blau fosc #0a1428, turquesa #0bc4e2 i daurat #c8aa6e. */
 /* El navegador utilitza Inter si està instal·lada; si no, Arial. */
 
@@ -15,28 +16,34 @@ body {
     display: flex;
     flex-direction: column;
 }
+
 main {
     flex-grow: 1;
 }
+
 a {
     color: #0bc4e2;
 }
-a:focus-visible, button:focus-visible, input:focus-visible {
+
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 4px;
 }
+
 .capcalera {
     display: flex;
     align-items: center;
     gap: 24px;
-    padding: 20px 4%;
+    padding: 10px 4%;
     background-color: #111111;
     border-bottom: 1px solid #c8aa6e;
 }
+
 .logotip img {
     display: block;
-    width: 120px;
+    width: min(220px, 85vw);
 }
+
 .navegacio {
     display: flex;
     flex: 1;
@@ -44,16 +51,18 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     flex-wrap: wrap;
     gap: 24px;
 }
+
 .navegacio a {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    min-height: 24px;
 }
+
 .navegacio a:hover, .navegacio a[aria-current="page"] {
     color: #c8aa6e;
     text-decoration: underline;
 }
+
 .boto {
     display: inline-block;
     padding: 12px 22px;
@@ -67,123 +76,141 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     text-decoration: none;
     cursor: pointer;
 }
+
 .boto:hover {
     background-color: #63e4f4;
 }
+
 h1, h2 {
     line-height: 1.2;
 }
+
 h1 {
     margin-top: 0;
     font-size: 2rem;
 }
+
 h2 {
     color: #c8aa6e;
 }
+
+.contingut-principal, .contingut-formulari {
+    width: 100%;
+    max-width: 1200px;
+}
+
 .contingut-principal {
     /* Evita que el text ampliat surti de les targetes. */
     overflow-wrap: break-word;
-    width: 100%;
-    max-width: 1200px;
     margin: 0 auto;
     padding: 40px 24px;
 }
+
 .introduccio {
     color: #cbd5e1;
     margin-bottom: 30px;
 }
+
 .seccions {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     gap: 22px;
 }
-.targeta {
+
+.targeta, .panell-imatge, .panell-formulari {
     min-width: 0;
     background-color: #1e354a;
     border: 1px solid #c8aa6e;
 }
+
 .imatge-targeta {
     display: block;
     width: 100%;
     height: 180px;
     object-fit: cover;
 }
+
 .text-targeta {
     padding: 18px;
 }
+
 .text-targeta h2 {
     margin-top: 0;
     font-size: 1.375rem;
 }
+
 .text-targeta p {
     margin-bottom: 0;
 }
+
 .explicacio {
     margin-top: 30px;
     padding: 30px;
     border: 1px solid #c8aa6e;
     background-color: #15283f;
 }
+
 .etiqueta {
     color: #c8aa6e;
     font-size: 0.75rem;
     font-weight: bold;
 }
+
 .accio-principal {
     margin: 26px 0 0;
     text-align: center;
 }
+
 .boto-daurat {
     background-color: #c8aa6e;
 }
+
 .boto-daurat:hover {
     background-color: #e3c78d;
 }
+
 .boto:active {
     background-color: #ffffff;
 }
-/* Les dues columnes de les pàgines d'accés i registre. */
+
+/* Accés, registre i perfil */
 .contingut-formulari {
     display: flex;
     gap: 30px;
-    width: 100%;
-    max-width: 1200px;
     margin: 40px auto;
     padding: 0 24px;
 }
-.panell-imatge, .panell-formulari {
-    min-width: 0;
-    background-color: #1e354a;
-    border: 1px solid #c8aa6e;
-}
+
 .panell-imatge {
     display: flex;
     width: 52%;
 }
+
 .panell-imatge img {
     width: 100%;
     object-fit: cover;
 }
+
 .panell-formulari {
     width: 48%;
     padding: 32px;
 }
+
 .panell-formulari h1 {
     font-size: 1.75rem;
 }
-.avis, small {
+
+small {
     color: #d5dfe8;
     font-size: 0.8125rem;
 }
-.camp {
-    margin: 0 0 16px;
-}
-.camp label, .camp small {
-    display: block;
-    margin-bottom: 5px;
-}
-.camp input {
+
+.panell-formulari input:not([type="checkbox"]) {
     width: 100%;
+}
+
+.panell-formulari input:not([type="checkbox"]), .filtres select, .filtres input[type="search"] {
+    max-width: 100%;
     padding: 11px;
     border: 1px solid #c8aa6e;
     border-radius: 3px;
@@ -191,16 +218,16 @@ h2 {
     color: #0a1428;
     font: inherit;
 }
-.camp small {
-    margin-top: 4px;
-}
+
 .boto-formulari {
     width: 100%;
-    margin-top: 8px;
+    margin-top: 20px;
 }
+
 .enllac-formulari {
     font-size: 0.875rem;
 }
+
 .peu-pagina {
     padding: 16px;
     background-color: #111111;
@@ -209,18 +236,21 @@ h2 {
     font-size: 0.8125rem;
     color: #cbd5e1;
 }
+
 .peu-pagina p {
     margin: 4px 0;
 }
+
 /* Accessibilitat: focus i estat de la navegació. */
 main:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: -4px;
 }
-.navegacio a:focus-visible,
-.boto[aria-current="page"] {
+
+.navegacio a:focus-visible {
     text-decoration: underline;
 }
+
 .enllac-formulari a:visited {
     color: #c8aa6e;
 }
@@ -233,6 +263,7 @@ main:focus-visible {
     height: 1px;
     overflow: hidden;
 }
+
 .salt-contingut:focus {
     position: static;
     text-align: center;
@@ -244,37 +275,207 @@ main:focus-visible {
     font-weight: bold;
 }
 
-/* En mòbils, els blocs es col·loquen un sota l'altre. */
-@media (max-width: 800px) {
+/* Navegació de l'usuari i formularis de PT05 */
+.compte, .filtres, .filtres form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.compte {
+    justify-content: center;
+}
+
+.panell-formulari label:not([for="recordar"]) {
+    display: block;
+    margin: 14px 0 4px;
+}
+
+.panell-formulari img {
+    max-width: 100%;
+}
+
+.panell-formulari input[type="checkbox"] {
+    margin: 20px 4px 16px 0;
+}
+
+[role="alert"] {
+    color: #ffcebd;
+}
+
+.recaptcha, .taula {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #536674;
+}
+
+th {
+    color: #e3c78d;
+}
+
+/* Articles i filtres */
+.filtres {
+    justify-content: space-between;
+}
+
+.llista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.llista article {
+    background: #15283f;
+    border-top: 2px solid #c8aa6e;
+    padding: 22px;
+}
+
+.llista h2 {
+    font-size: 1.17rem;
+    margin: 0;
+    color: #e3c78d;
+}
+
+/* Pàgina d'error 404 */
+.error404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 16px;
+    background: radial-gradient(ellipse at center, #16355a, #0a1428 75%);
+}
+
+.error404 img {
+    width: min(100%, 960px, max(240px, 150vh - 165px));
+    height: auto;
+    box-shadow: 0 8px 32px #040b1b;
+}
+
+.error404 a {
+    padding: 10px 32px;
+    border: 1px solid #ffe4a1;
+    border-radius: 6px;
+    background: linear-gradient(#f5d992, #c8a05b);
+    box-shadow: inset 0 0 0 3px #ac8140, 0 4px 14px #050c19;
+    color: #0a1428;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.error404 a::before {
+    content: "←";
+    margin-right: 10px;
+}
+
+.error404 a:hover, .error404 a:focus-visible {
+    background: #ffe4a1;
+    box-shadow: inset 0 0 0 3px #c8aa6e, 0 0 18px #c8aa6e66;
+}
+
+/* Icones del perfil i de tancament de sessió */
+.icona-compte {
+    display: flex;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.icona-compte:hover, .icona-compte:focus-visible {
+    filter: brightness(1.15);
+}
+
+/* Adaptació a pantalles petites */
+@media (max-width: 1100px) {
     .capcalera {
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    .navegacio {
+        flex-basis: 100%;
+    }
+
+}
+
+@media (max-width: 800px) {
+    .capcalera {
         gap: 16px;
     }
+
     .navegacio {
-        flex: auto;
-        width: 100%;
         gap: 14px;
     }
+
     .seccions {
         grid-template-columns: 1fr 1fr;
     }
+
+    .llista {
+        grid-template-columns: 1fr;
+    }
+
+    .filtres form {
+        width: 100%;
+    }
+
+    .filtres input[type="search"], .filtres label {
+        width: 100%;
+    }
+
     .contingut-formulari {
         flex-direction: column;
     }
+
     .panell-imatge, .panell-formulari {
         width: 100%;
     }
+
     .panell-imatge img {
         height: 260px;
     }
+
 }
+
 @media (max-width: 480px) {
     .seccions {
         grid-template-columns: 1fr;
     }
+
     .panell-formulari, .explicacio {
         padding: 22px;
     }
+
 }
 
+
+/* Accés i registre */
+.boto-acces {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 56px;
+    background: url("../img/acces.svg") center / contain no-repeat;
+    color: #ffe5a0;
+    font: bold 1rem Georgia, serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+}
+
+.boto-acces:hover, .boto-acces:focus-visible {
+    filter: brightness(1.25);
+}

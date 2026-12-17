@@ -1,0 +1,21 @@
+<!-- Mijael Candelaresi · PT05 · Riftpedia -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none">
+  <defs>
+    <linearGradient id="or" x2="0" y2="1">
+      <stop stop-color="#fff1b3"/><stop offset=".35" stop-color="#d89c37"/><stop offset=".6" stop-color="#926126"/><stop offset="1" stop-color="#ffdc82"/>
+    </linearGradient>
+    <linearGradient id="blau" x2="0" y2="1">
+      <stop stop-color="#125371"/><stop offset=".5" stop-color="#0a2843"/><stop offset="1" stop-color="#06172d"/>
+    </linearGradient>
+    <g id="cristall">
+      <path d="M12 12 23 28 12 44 1 28Z" fill="#06172d" stroke="url(#or)" stroke-width="2"/>
+      <path d="M12 17 19 28 12 39 5 28Z" fill="#09bfce"/>
+      <path d="M12 17 12 28 5 28Z" fill="#a2ffff"/>
+      <path d="M12 39 12 28 19 28Z" fill="#036385"/>
+    </g>
+  </defs>
+  <path d="M12 28 27 5H193L208 28 193 51H27Z" fill="url(#blau)" stroke="url(#or)" stroke-width="2"/>
+  <path d="M18 28 30 9H190L202 28 190 47H30Z" stroke="#ad924e"/>
+  <path d="M18 15 26 2H65L36 5H27ZM202 15 194 2H155L184 5H193Z" fill="#eac16e"/>
+  <use href="#cristall"/><use href="#cristall" x="196"/>
+</svg>

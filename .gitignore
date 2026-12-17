@@ -1,0 +1,16 @@
+# Mijael Candelaresi · PT05 · Riftpedia
+# Fitxer amb les credencials privades
+.env
+
+# Imatges pujades pels usuaris
+uploads/avatars/*
+
+# Dependències de Composer
+vendor/
+
+# Fitxers de configuració de Visual Studio Code
+.vscode/
+
+# Fitxers comprimits
+*.zip
+*.rar

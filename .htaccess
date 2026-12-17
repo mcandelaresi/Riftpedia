@@ -1,0 +1,32 @@
+# Mijael Candelaresi · PT05 · Riftpedia
+# Evitem que es mostri el contingut de les carpetes
+Options -Indexes -MultiViews
+
+# Canviem el fitxer d'arrencada del web
+DirectoryIndex disabled
+DirectoryIndex index.php
+
+# Bloquegem una adreça IP concreta
+<RequireAll>
+    Require all granted
+    Require not ip 192.168.1.100
+</RequireAll>
+
+# Personalitzem les pàgines d'error
+ErrorDocument 403 "Accés prohibit. No tens permisos per accedir a aquest recurs."
+
+# Protegim els fitxers amb informació sensible
+<FilesMatch "(?i)^(\.env.*|\.gitignore|\.htaccess|README\.md|.*\.(sql|zip|rar|bak))$">
+    Require all denied
+</FilesMatch>
+
+# Activem el motor de reescriptura
+RewriteEngine On
+
+# Les vistes i els avatars només es poden consultar des de PHP.
+RewriteRule ^(BDD|config|model|controlador|vista|uploads|\.git)(/|$) - [F,L,NC]
+
+# Enviem les rutes inexistents a la pàgina 404 del projecte
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php?pagina=error404 [L]

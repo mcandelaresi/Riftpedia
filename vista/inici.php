@@ -1,26 +1,8 @@
-<!DOCTYPE html>
-<html lang="ca">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inici | La guia de Riftpedia</title>
-    <link rel="stylesheet" href="styles/styles.css">
-</head>
-<body>
-    <a class="salt-contingut" href="#contingut-principal">Salta al contingut principal</a>
-    <header class="capcalera">
-        <a class="logotip" href="index.html">
-            <img src="img/logotip.svg" alt="La guia de Riftpedia – Inici">
-        </a>
-        <nav class="navegacio" aria-label="Navegació principal">
-            <a href="index.html" aria-current="page">Inici</a>
-            <a href="index.html#campions">Campions</a>
-            <a href="index.html#runes">Runes</a>
-            <a href="index.html#aspectes">Aspectes</a>
-            <a href="index.html#objectes">Objectes</a>
-        </nav>
-        <a class="boto boto-acces" href="login.html">Accés / Registre</a>
-    </header>
+<?php
+// Mijael Candelaresi · PT05 · Riftpedia
+// Presentem les quatre seccions i oferim el registre als visitants.
+require __DIR__ . "/capcalera.php"; ?>
+
     <main class="contingut-principal" id="contingut-principal" tabindex="-1">
         <h1>Descobreix League of Legends</h1>
         <p class="introduccio">La teva primera guia per entrar a Riftpedia.</p>
@@ -62,13 +44,9 @@
             <p>Cada jugador controla un campió amb habilitats pròpies. Durant la partida, cal col·laborar amb l’equip, aconseguir or, comprar objectes i controlar els objectius del mapa.</p>
             <p>Aquesta guia t’ajudarà a conèixer els campions, les runes, els aspectes i els objectes per començar a entendre el joc.</p>
         </section>
-        <p class="accio-principal">
-            <a class="boto boto-daurat" href="register.html">Crea el teu compte</a>
-        </p>
+        <?php if (!isset($_SESSION["usuari_id"])): ?>
+            <p class="accio-principal"><a class="boto boto-daurat" href="index.php?pagina=registre">Crea el teu compte</a></p>
+        <?php endif; ?>
     </main>
-    <footer class="peu-pagina">
-        <p>La guia de Riftpedia · Projecte de Mijael Candelaresi</p>
-        <p>Web de fans educativa, sense afiliació amb Riot Games.</p>
-    </footer>
-</body>
-</html>
+
+<?php require __DIR__ . "/peu.php"; ?>
